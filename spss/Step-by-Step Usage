@@ -1,0 +1,39 @@
+SPSS
+Open your dataset in SPSS Data Editor. Ensure your outcome variable is Scale (numeric) and your grouping variable is coded as integers 1 through 6.
+
+Go to File > Open > Syntax... and open spss/01_normality_and_homogeneity.sps.
+
+Use Ctrl+H (Find and Replace) to replace outcome_var with your actual outcome column name and group_var with your grouping column name.
+
+Select all text (Ctrl+A) and click the Run Selection button (Ctrl+R).
+
+Review the normality and Levene's test tables in the Output Viewer, then open and run exactly the corresponding follow-up script:
+
+spss/02_parametric_anova_posthoc.sps (Normal + Homogeneous)
+
+spss/03_welch_anova_gameshowell.sps (Normal + Heterogeneous)
+
+spss/04_nonparametric_kruskal_mannwhitney.sps (Non-normal)
+
+R
+Open r/invivo_full_pipeline.R in RStudio or your preferred R IDE.
+
+Ensure the required packages are installed (car, FSA, rstatix). Installation commands are commented at the top of the script.
+
+Run the script directly to test the pipeline on the simulated 6-group dataset (n = 6 per group), then replace the simulated data frame with your read.csv() import.
+
+Stata
+Open stata/invivo_full_pipeline.do in the Stata Do-file Editor.
+
+Run the file as-is to execute the simulated 6-group demonstration, or replace the simulation block with import delimited or use for your dataset.
+
+Inspect the Results window for Shapiro-Wilk (swilk), Levene/Brown-Forsythe (robvar), ANOVA (oneway), Kruskal-Wallis (kwallis), and all 15 pairwise Wilcoxon-Mann-Whitney (ranksum) outputs.
+
+Interpreting p-Values and Reporting Format
+For submission to biomedical journals (such as ARRIVE 2.0 compliant manuscripts):
+
+Parametric data (Normal distribution, homogeneous or heterogeneous variances): Report descriptive statistics as mean +/- SD (avoid mean +/- SEM when summarizing biological variability). Report the omnibus test statistic (F(df1, df2) = X.XX, p = X.XXX), followed by the exact adjusted p-values from Tukey HSD or Games-Howell.
+
+Non-parametric data (Non-normal distribution): Report descriptive statistics as median (interquartile range, IQR) or median (Q1 to Q3). Report the Kruskal-Wallis statistic (H = X.XX, df = 5, p = X.XXX). For pairwise Mann-Whitney U tests, clearly state whether you are comparing unadjusted exact/asymptotic p-values against the Bonferroni-adjusted threshold (alpha = 0.0033) or reporting Bonferroni-adjusted p-values against alpha = 0.05.
+
+Exact p-values: Report exact values to three decimal places (e.g., p = 0.024) and use p < 0.001 for very small values rather than p = 0.000.
