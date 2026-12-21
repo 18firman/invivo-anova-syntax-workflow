@@ -24,7 +24,7 @@ invivo-anova-syntax-workflow/
     └── invivo_full_pipeline.do
 ```
 
-## Decision Flowchart (Peta Konsep)
+## Decision Flowchart
 
 ### Mermaid Diagram
 
